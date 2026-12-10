@@ -26,7 +26,7 @@ dl{border-color:#cba5b8}dl div{padding:7px 0;border-color:#dab5c1}dt{color:#9654
 nav{position:static;inset:auto;display:flex;margin:0 0 30px;gap:16px}
 nav button{font-size:22px;gap:13px;color:#422e62;text-shadow:2px 2px #cce2ff;transition:transform .18s steps(3),color .18s}
 nav button:hover{color:#aa286f;transform:translateY(-6px)}
-nav b{font-size:19px;height:25px}.player{margin:0;background:#fff0ed;border-color:#d7c2e9}
+nav b{font-size:19px;height:25px}.player{margin:0;background:#fff0d5;border-color:#ffe3ad}
 .titlebar{background:#9d80d1;border-color:#6a4d95;box-shadow:inset 0 3px #c3a9ed}.titlebar h2{font-size:13px}.titlebar>span{color:#e8549e}.titlebar button{background:#c3a9e8;border-color:#70508f}
 .inside{padding:23px 27px 20px}.track{grid-template-columns:145px 1fr;gap:24px}.album{height:152px;background:#a7c5e9;border-color:#7d79b4;box-shadow:inset 4px 4px #c6ddfa;transition:transform .2s steps(3)}
 .album:hover{transform:translateY(-4px) rotate(-2deg)}.album svg{width:112px;height:112px}.track h3{font-size:15px}.track-label{font-size:13px;color:#8e4e83}.selected{color:#9a397d}#description{font-size:20px;color:#705077}#tags{color:#9f397e}
