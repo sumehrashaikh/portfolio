@@ -56,16 +56,16 @@ function step(n){index=(index+n+tracks.length)%tracks.length;render()}
 $('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 const playArt=$('play').innerHTML;
 $('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').innerHTML=playArt;$('play').setAttribute('aria-label','Play project slideshow')}else{timer=setInterval(()=>step(1),6000);$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause project slideshow')}};
-function modal(t,p){$('dialog-title').textContent=t;$('dialog-copy').textContent=p;$('dialog').showModal()}
+function modal(t,p){$('resume-options').hidden=true;$('dialog-title').textContent=t;$('dialog-copy').textContent=p;$('dialog').showModal()}
 $('notes').onclick=()=>modal(tracks[index].title,tracks[index].notes);
 $('close').onclick=()=>$('dialog').close();
 $('info').onclick=()=>modal('PROJECT PLAYER','Browse my public GitHub repositories with the arrows. View code opens the selected repository. Play cycles through the collection.');
-$('resume').onclick=()=>modal('RESUME SLOT','My resume has not been uploaded yet.');
+$('resume').onclick=()=>{modal('MY RESUME','Download a PDF copy or view my resume on Google Docs.');$('resume-options').hidden=false;};
 // Keep reviewed portfolio copy available offline and independent of API limits.
 render();
 const flower='<svg viewBox="0 0 16 40"><path d="M7 11h2v29H7M3 22h4v2H3v-4H1v-2h2m6 9h4v-2h2v-2h-2v2H9" fill="#62856c"/><path d="M5 0h6v3h3v3h2v5h-3v3h-3v2H5v-3H2v-3H0V5h3V2h2" fill="COLOR"/><path d="M6 6h5v5H6" fill="#f4d58b"/><path d="M5 2h5v2H5M2 6h2v3H2" fill="#fff0e6" opacity=".55"/></svg>';for(let i=0;i<25;i++){const d=document.createElement('div');d.className='flower';d.style.left=(i*4.3-1)+'%';d.style.height=(60+(i*37%91))+'px';d.style.bottom=(i%3*9)+'px';d.innerHTML=flower.replace('COLOR',['#e998be','#f7c6d5','#e9b8ce','#f5e1b9'][i%4]);$('flowers').appendChild(d)}
 // Fit the complete desktop composition inside the available browser viewport.
-function fitPixelStage(){const scale=Math.min((window.innerWidth-56)/1080,(window.innerHeight-36)/720,1.16);document.documentElement.style.setProperty('--stage-scale',Math.max(.1,scale));}
+function fitPixelStage(){if(window.innerWidth<=1024){document.documentElement.style.removeProperty('--stage-scale');return;}const scale=Math.min((window.innerWidth-56)/1080,(window.innerHeight-36)/720,1.16);document.documentElement.style.setProperty('--stage-scale',Math.max(.1,scale));}
 fitPixelStage();window.addEventListener('resize',fitPixelStage);
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.flower').forEach((flower,i)=>flower.style.setProperty('--flower-index',i));
