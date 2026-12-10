@@ -97,3 +97,8 @@ let petalsPaused=false;
 function syncPetals(){petalLayer.classList.toggle('paused',petalsPaused||document.hidden||reducedMotion.matches);$('sakura-toggle').textContent=petalsPaused?'SAKURA: OFF':'SAKURA: ON';$('sakura-toggle').setAttribute('aria-pressed',String(!petalsPaused))}
 $('sakura-toggle').onclick=()=>{petalsPaused=!petalsPaused;syncPetals()};
 document.addEventListener('visibilitychange',syncPetals);reducedMotion.addEventListener('change',syncPetals);syncPetals();
+
+// Pause the slideshow when the page is not visible; resume requires user input.
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&timer){clearInterval(timer);timer=null;$('play').innerHTML=playArt;$('play').setAttribute('aria-label','Play project slideshow');}
+});
